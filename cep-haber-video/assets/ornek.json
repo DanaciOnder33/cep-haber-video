@@ -1,0 +1,12 @@
+{"dosya":"Ornek video","sahneler":[
+{"tip":"giris","konu":"Asgari ücret","ses":["Bugünkü ilk gündemimiz, asgari ücret!"]},
+{"tip":"firlat","buyuk":"36.521","ses":["Otuz altı bin beş yüz yirmi bir lira!","Yeni asgari ücret belli oldu."]},
+{"tip":"dusen","ilk":"28.075","buyuk":"%30","ses":["Eski ücret, yirmi sekiz bin yetmiş beş liraydı.","Yani zam, yaklaşık yüzde otuz!"]},
+{"tip":"altin","ust":"Her ay","buyuk":"+8.445","ses":["Çalışanın eline ayda sekiz bin dört yüz kırk beş lira fazla geçecek."]},
+{"tip":"parmak","ust":"Her gün","buyuk":"280 lira","ses":["Günde, yaklaşık iki yüz seksen lira."]},
+{"tip":"kule","a":36521,"b":46000,"a_yazi":"36.521","b_yazi":"46.000","b_ad":"Türk-İş","ses":["Türk-İş ise, kırk altı bin lira istemişti."]},
+{"tip":"fark","ust":"Fark","buyuk":"9.479","ses":["Arada, dokuz bin dört yüz yetmiş dokuz lira fark kaldı."]},
+{"tip":"sisme","ust":"İşverene destek","ilk":"1.270","buyuk":"2.270","ses":["İşverene verilen aylık destek de arttı.","Bin iki yüz yetmiş liradan, iki bin iki yüz yetmiş liraya çıktı."]},
+{"tip":"carpan","buyuk":"1 Ocak","ses":["Yeni ücret, bir Ocak'ta başlıyor!"]},
+{"tip":"soru","buyuk":"Yeterli mi?","ses":["Sence yeterli mi?","Kaç lira olmalıydı? Yoruma tek bir rakam yaz!"]},
+{"tip":"kapanis","ses":["Örnek Kanal!","Gündem, bir dakikada."]}]}
