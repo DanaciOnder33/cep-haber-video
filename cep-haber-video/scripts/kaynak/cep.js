@@ -1,0 +1,56 @@
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import opentype from 'opentype.js';
+export {THREE};
+const V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
+const MK=window.MARKA||{},hx=(v,d)=>new THREE.Color(v||d),koy=(c,k)=>c.clone().multiplyScalar(k);
+export const RED=hx(MK.renk,'#1f5fd6'),KOYU=koy(RED,.52),KENAR=koy(RED,.42),VURGU=hx(MK.vurgu,'#ffc21a'),CR=0xfff3dc,INK=0x141216,YEL=VURGU;
+export const mat=(c,r=.55,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0,...o});
+const cap=(a,b,r,m)=>{const d=b.clone().sub(a),g=new THREE.Mesh(new THREE.CapsuleGeometry(r,d.length(),5,10),m);g.position.copy(a).addScaledVector(d,.5);g.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());g.castShadow=true;return g};
+const ball=(r,m,x=0,y=0,z=0,sx=1,sy=1,sz=1)=>{const g=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),m);g.position.set(x,y,z);g.scale.set(sx,sy,sz);g.castShadow=true;return g};
+function kutu(w,h,r){const s=new THREE.Shape();s.moveTo(-w+r,-h);s.lineTo(w-r,-h);s.quadraticCurveTo(w,-h,w,-h+r);s.lineTo(w,h-r);s.quadraticCurveTo(w,h,w-r,h);s.lineTo(-w+r,h);s.quadraticCurveTo(-w,h,-w,h-r);s.lineTo(-w,-h+r);s.quadraticCurveTo(-w,-h,-w+r,-h);return s}
+export function Cep(){
+ const g=new THREE.Group(),b=new THREE.Group();g.add(b);const kirmizi=mat(RED,.62),krem=mat(CR,.6),ink=mat(INK,.35);
+ // govde: cep telefonu
+ const gv=new THREE.Mesh(new THREE.ExtrudeGeometry(kutu(.86,1.17,.22),{depth:.3,bevelEnabled:true,bevelThickness:.12,bevelSize:.14,bevelSegments:12,curveSegments:24}),kirmizi);gv.position.set(0,.27,-.15);gv.castShadow=true;gv.receiveShadow=true;b.add(gv);
+ const zf=.31,ek=new THREE.Mesh(new THREE.ExtrudeGeometry(kutu(.82,1.13,.2),{depth:.02,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:4,curveSegments:24}),mat(0xdfeaf2,.35));ek.position.set(0,.27,.26);ek.receiveShadow=true;b.add(ek);
+ b.add(cap(V(-.16,-.74,.3),V(.16,-.74,.3),.024,mat(KOYU,.5)));
+ for(const y of[.75,.35])b.add(cap(V(1.0,y,0),V(1.0,y+.2,0),.05,mat(KOYU,.5)));
+ // agiz: karanlik yuva + dudak + dil + dis
+ const agz=new THREE.Group();agz.position.set(0,-.02,zf);b.add(agz);const koyu=new THREE.MeshBasicMaterial({color:0x3a0508}),dilM=mat(0xff7d86,.4),disM=mat(0xffffff,.3);
+ // gozler
+ const goz=[];for(const s of[-1,1]){const e=new THREE.Group();e.position.set(s*.4,.86,.2);e.scale.setScalar(.9);b.add(e);e.add(ball(.40,mat(0xffffff,.12)));const pb=new THREE.Group();e.add(pb);const pp=ball(.2,mat(0x0c0a0c,.08),0,0,.335,1,1.08,.46);pb.add(pp);pb.add(ball(.062,new THREE.MeshBasicMaterial({color:0xffffff}),.075,.1,.418));pb.add(ball(.03,new THREE.MeshBasicMaterial({color:0xffffff}),-.07,-.07,.421));
+  const kp=new THREE.Mesh(new THREE.SphereGeometry(.462,32,16,0,Math.PI*2,0,Math.PI*.5),mat(KOYU,.6));e.add(kp);const kas=new THREE.Group();kas.add(cap(V(-.2,0,0),V(.2,0,0),.062,mat(0x1a0b0b,.5)));e.add(kas);goz.push({e,pb,kp,kas,s})}
+ // kol bacak
+ const kolM=mat(RED,.62);const kol=[],bac=[];
+ for(const s of[-1,1]){const t=new THREE.Mesh(new THREE.BufferGeometry(),kolM);t.castShadow=true;g.add(t);const h=new THREE.Group();g.add(h);const f={};const E=mat(CR,.5);h.add(ball(.2,E,0,.12,0,1,1,.72));
+   const P={acik:[[-.13,.22,-.2,.47],[0,.26,0,.55],[.13,.22,.2,.47]],isaret:[[-.1,.24,-.11,.62],[.03,.24,.05,.27],[.13,.2,.14,.23]],yumruk:[[-.11,.22,-.11,.26],[.01,.25,.01,.28],[.12,.21,.12,.25]]};
+   for(const k in P){const q=new THREE.Group();for(const a of P[k])q.add(cap(V(a[0],a[1],0),V(a[2],a[3],.03),.078,E));q.add(k=='acik'?cap(V(-.12,.08,.03),V(-.32,.24,.08),.075,E):cap(V(-.13,.1,.1),V(.04,.2,.17),.07,E));h.add(q);f[k]=q}
+   const mn=new THREE.Mesh(new THREE.TorusGeometry(.115,.055,12,24),E);mn.rotation.x=Math.PI/2;mn.position.y=-.06;h.add(mn);kol.push({t,h,f,s});
+   const l=new THREE.Mesh(new THREE.BufferGeometry(),mat(INK,.6));l.castShadow=true;g.add(l);const a=new THREE.Group();g.add(a);a.add(ball(.23,mat(YEL,.45),0,.13,.1,.95,.72,1.5));const tb=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.26,6,16),krem);tb.rotation.x=Math.PI/2;tb.scale.set(1.12,1,.36);tb.position.set(0,.045,.11);tb.castShadow=true;a.add(tb);for(const z of[.16,.27])a.add(cap(V(-.1,.29-(z-.16)*.35,z),V(.1,.29-(z-.16)*.35,z),.022,krem));bac.push({l,a,s})}
+ const tup=(m,p,r)=>{m.geometry.dispose();m.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,false,'catmullrom',.5),20,r,12)};
+ /* p: x,y,z, donus(ry), egim(rz), one(rx), ez(squash 1=normal), agiz0-1, gulus, bak[x,y], kapak0-1, kas, el:[[x,y,rz,tip],[..]] govdeye gore, ayak:[[x,y,rx],[..]] zemine gore */
+ g.poz=p=>{const sq=p.ez??1,w=1/Math.sqrt(sq);b.position.set(p.x||0,(p.y||0)+1.62*sq,p.z||0);b.scale.set(w,sq,w);b.rotation.set(p.one||0,p.donus||0,p.egim||0);b.updateMatrix();const L=v=>v.applyMatrix4(b.matrix);
+  const o=p.agiz||0,gu=p.gulus??.5;agz.children.slice().forEach(c=>{agz.remove(c);c.geometry&&c.geometry.dispose()});
+  {const w=.36+.2*gu-.06*o,h=.035+.5*o,s=new THREE.Shape(),up=.05*(1-o),y0=.18;s.moveTo(-w,y0+up*gu*2);s.quadraticCurveTo(0,y0-.1*gu*(1-o)+.05*o,w,y0+up*gu*2);s.bezierCurveTo(w*1.02,y0-h*1.35-.08*gu,-w*1.02,y0-h*1.35-.08*gu,-w,y0+up*gu*2);const m=new THREE.Mesh(new THREE.ShapeGeometry(s,20),koyu);m.position.z=.052;agz.add(m);
+   const pts=s.getPoints(18).map(q=>V(q.x,q.y,.05));const du=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),60,.045,8,true),mat(KOYU,.5));agz.add(du);
+   if(o>.16){const d=ball(1,dilM,0,y0-h*.8-.02,.07,w*.55,h*.26,.05);agz.add(d);const t=new THREE.Mesh(new THREE.CapsuleGeometry(.055,w*1.05,4,10),disM);t.rotation.z=Math.PI/2;t.position.set(0,y0-.035+.02*o,.075);t.scale.z=.5;agz.add(t)}}
+  for(const q of goz){const bk=p.bak||[0,0];q.pb.rotation.set(-bk[1]*.6,bk[0]*.6,0);const kp=p.kapak||0;q.kp.rotation.x=-1.05+kp*2.35;q.kp.visible=true;const ks=p.kas||0;q.kas.position.set(0,.5+.13*ks,.22);q.kas.rotation.z=q.s*(-.14+.32*(p.kizgin||0)-.1*ks);q.e.scale.setScalar(.9+.08*Math.max(0,ks))}
+  for(const q of kol){const i=q.s<0?0:1,e=p.el[i],S=L(V(q.s*1.08,.12,.05)),Hd=L(V(e[0],e[1],e[4]??.45)),M=S.clone().lerp(Hd,.5),d=S.distanceTo(Hd);M.x+=q.s*Math.max(.05,.5-d*.25);M.y-=Math.max(.0,.32-d*.12);tup(q.t,[S,M,Hd],.092);q.h.position.copy(Hd);q.h.rotation.set(0,(p.donus||0)*.6,e[2]);q.h.scale.set(q.s<0?-1:1,1,1).multiplyScalar(e[5]??1.12);for(const k in q.f)q.f[k].visible=k==e[3]}
+  for(const q of bac){const i=q.s<0?0:1,e=p.ayak?p.ayak[i]:[q.s*.42,0,0],bx=(p.x||0),A=V(bx+e[0],(p.ayakY??0)+e[1],(p.z||0)+.05),S=L(V(q.s*.42,-.9,0)),M=S.clone().lerp(A,.5);M.z+=.14;M.x+=q.s*.05;tup(q.l,[S,M,A.clone().add(V(0,.16,0))],.085);q.a.position.copy(A);q.a.rotation.set(e[2]||0,q.s*.28+(p.donus||0),0)}
+ };g.govde=b;return g}
+let F;export function yazitipi(buf){F=opentype.parse(buf)}
+export function Yazi(t,w,o={}){const p=F.getPath(t,0,0,100),sp=new THREE.ShapePath();for(const c of p.commands){if(c.type=='M')sp.moveTo(c.x,-c.y);else if(c.type=='L')sp.lineTo(c.x,-c.y);else if(c.type=='Q')sp.quadraticCurveTo(c.x1,-c.y1,c.x,-c.y);else if(c.type=='C')sp.bezierCurveTo(c.x1,-c.y1,c.x2,-c.y2,c.x,-c.y)}
+ const geo=new THREE.ExtrudeGeometry(sp.toShapes(true),{depth:o.kalin||16,bevelEnabled:true,bevelThickness:3,bevelSize:1.2,bevelSegments:3,curveSegments:8});geo.center();geo.computeBoundingBox();const bb=geo.boundingBox,s=Math.min(w/(bb.max.x-bb.min.x),(o.h||99)/(bb.max.y-bb.min.y));geo.scale(s,s,s);const m=new THREE.Mesh(geo,[mat(o.on??RED,.4),mat(o.yan??INK,.6)]);m.castShadow=true;m.receiveShadow=true;const g=new THREE.Group();g.add(m);g.yuk=(bb.max.y-bb.min.y)*s;return g}
+export function Sahne(canvas,w,h){const r=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});r.setSize(w,h,false);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;const s=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);s.environment=pm.fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.22;s.fog=new THREE.Fog(0x051a22,15,32);
+ const k=new THREE.SpotLight(0xffe2b8,620,0,.42,.55,2);k.position.set(-3.2,11.5,8.5);k.target.position.set(0,1.8,0);k.castShadow=true;k.shadow.mapSize.set(1024,1024);k.shadow.camera.near=4;k.shadow.camera.far=26;k.shadow.radius=6;k.shadow.bias=-.0004;k.shadow.normalBias=.03;s.add(k,k.target);
+ const rim=new THREE.DirectionalLight(0x3fd0ff,5.2);rim.position.set(5,4.5,-5);s.add(rim);const rim2=new THREE.DirectionalLight(0xff6a1a,4.2);rim2.position.set(-6,2.5,-4);s.add(rim2);const dol=new THREE.DirectionalLight(0xffd9b0,.5);dol.position.set(1,2,9);s.add(dol);
+ const zemin=new THREE.Mesh(new THREE.PlaneGeometry(90,60),mat(0x0a2c38,.38));zemin.rotation.x=-Math.PI/2;zemin.receiveShadow=true;s.add(zemin);
+ const g2=document.createElement('canvas');g2.width=8;g2.height=512;const x=g2.getContext('2d'),gr=x.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#020a10');gr.addColorStop(.5,'#06222d');gr.addColorStop(.78,'#0f525c');gr.addColorStop(1,'#072a34');x.fillStyle=gr;x.fillRect(0,0,8,512);const bt=new THREE.CanvasTexture(g2);bt.colorSpace=THREE.SRGBColorSpace;const fon=new THREE.Mesh(new THREE.PlaneGeometry(90,30),new THREE.MeshBasicMaterial({map:bt,fog:false,toneMapped:false}));fon.position.set(0,10,-15);s.add(fon);
+ // bulanik sehir isiklari
+ const g3=document.createElement('canvas');g3.width=g3.height=128;const y=g3.getContext('2d'),q=y.createRadialGradient(64,64,0,64,64,62);q.addColorStop(0,'rgba(255,255,255,.55)');q.addColorStop(.82,'rgba(255,255,255,.62)');q.addColorStop(.93,'rgba(255,255,255,.9)');q.addColorStop(1,'rgba(255,255,255,0)');y.fillStyle=q;y.fillRect(0,0,128,128);const dt=new THREE.CanvasTexture(g3);let sd=5;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;const isik=[];
+ for(let i=0;i<70;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:dt,color:[0xff9a20,0xff4a1a,0x2fc8e8,0xffb850,0xff7a20][i%5],transparent:true,opacity:.16+.34*R(),blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false}));const z=-13+R()*4;m.position.set((R()-.5)*26,.6+Math.pow(R(),1.7)*9,z);m.scale.setScalar(.35+R()*1.1);m.userData.o=m.material.opacity;m.userData.f=R()*6;s.add(m);isik.push(m)}
+ // isik huzmesi
+ const hm=new THREE.Mesh(new THREE.CylinderGeometry(.35,3.3,13,40,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{g:{value:.3}},vertexShader:'varying vec2 u;varying vec3 n;varying vec3 e;void main(){u=uv;n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);e=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec2 u;varying vec3 n;varying vec3 e;uniform float g;void main(){float a=pow(abs(dot(normalize(n),normalize(e))),2.2)*pow(u.y,1.3)*smoothstep(0.,.25,u.y);gl_FragColor=vec4(1.,.86,.62,1.)*a*g;}'}));hm.position.set(-1.5,6.3,1.2);hm.rotation.z=-.26;s.add(hm);
+ const toz=[];for(let i=0;i<60;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:dt,color:0xffe6bf,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));m.userData={x:(R()-.5)*7,y:R()*8,z:(R()-.3)*6,f:R()*9};m.scale.setScalar(.02+.035*R());s.add(m);toz.push(m)}
+ const cam=new THREE.PerspectiveCamera(30,w/h,.1,80);return{r,s,cam,k,hm,isik,toz,zemin}}
